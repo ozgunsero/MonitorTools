@@ -1,0 +1,16 @@
+name: CI
+
+# Private depoda Actions dakikası harcamamak için yalnızca PR'larda ve elle çalışır.
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - run: dotnet test MonitorTools.sln -c Release

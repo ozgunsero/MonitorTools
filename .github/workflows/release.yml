@@ -1,0 +1,40 @@
+name: Release
+
+# Yeni sürüm: Actions › Release › Run workflow, sürüm numarasını girin (ör. 2.1.0).
+# İş akışı testleri çalıştırır, tek dosyalık .exe üretir ve v<sürüm> etiketiyle GitHub Release oluşturur.
+# Uygulama içindeki güncelleyici bu sürümdeki MonitorTools-win-x64.exe dosyasını indirir.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Sürüm (ör. 2.1.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Test
+        run: dotnet test MonitorTools.sln -c Release
+
+      - name: Publish
+        shell: pwsh
+        run: ./build/publish.ps1 -Version "${{ inputs.version }}"
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          gh release create "v${{ inputs.version }}" `
+            artifacts/MonitorTools-win-x64.exe artifacts/MonitorTools-win-x64.exe.sha256 `
+            --title "Monitor Tools ${{ inputs.version }}" --generate-notes

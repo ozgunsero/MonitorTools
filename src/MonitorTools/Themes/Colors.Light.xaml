@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Açık tema: aynı token adları, beyaz kartlar. Vurgu yeşili beyaz zeminde metin için koyulaştırıldı (≥ 4.5:1). -->
+    <Color x:Key="AccentColor">#15803D</Color>
+    <Color x:Key="ShadowColor">#0F172A</Color>
+
+    <SolidColorBrush x:Key="WindowBrush" Color="#F8FAFC" />
+    <SolidColorBrush x:Key="SidebarBrush" Color="#F1F5F9" />
+    <SolidColorBrush x:Key="CardBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="RaisedBrush" Color="#F8FAFC" />
+    <SolidColorBrush x:Key="ControlBrush" Color="#F1F5F9" />
+    <SolidColorBrush x:Key="InputBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="ControlHoverBrush" Color="#E2E8F0" />
+    <SolidColorBrush x:Key="ControlPressedBrush" Color="#CBD5E1" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#E2E8F0" />
+    <SolidColorBrush x:Key="StrongBorderBrush" Color="#CBD5E1" />
+    <SolidColorBrush x:Key="TrackBrush" Color="#CBD5E1" />
+    <SolidColorBrush x:Key="TextBrush" Color="#0F172A" />
+    <SolidColorBrush x:Key="BodyTextBrush" Color="#334155" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#475569" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#15803D" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#166534" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#DCFCE7" />
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#15803D" />
+    <SolidColorBrush x:Key="OnAccentBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="ErrorBrush" Color="#DC2626" />
+    <SolidColorBrush x:Key="ErrorSoftBrush" Color="#FEE2E2" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#B45309" />
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="#FEF3C7" />
+    <SolidColorBrush x:Key="InfoBrush" Color="#0369A1" />
+    <SolidColorBrush x:Key="FocusBrush" Color="#0F172A" />
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#CBD5E1" />
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#94A3B8" />
+    <SolidColorBrush x:Key="OverlayBrush" Color="#990F172A" />
+</ResourceDictionary>

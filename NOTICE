@@ -1,0 +1,17 @@
+Monitor Tools
+Copyright 2026 ozgunsero
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes the following third-party components, each licensed under the MIT License.
+The full license texts are embedded in the application (About › Third-party licenses) and
+are available in src/MonitorTools/Licenses.
+
+  - CommunityToolkit.Mvvm 8.4.0 — Copyright (c) .NET Foundation and Contributors
+    https://github.com/CommunityToolkit/dotnet
+  - .NET Runtime — Copyright (c) .NET Foundation and Contributors
+    https://github.com/dotnet/runtime
+  - Windows Presentation Foundation — Copyright (c) .NET Foundation and Contributors
+    https://github.com/dotnet/wpf
+  - Windows Forms — Copyright (c) .NET Foundation and Contributors
+    https://github.com/dotnet/winforms

@@ -1,0 +1,306 @@
+<Window x:Class="MonitorTools.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:MonitorTools"
+        xmlns:l="clr-namespace:MonitorTools.Localization"
+        Style="{StaticResource AppWindow}"
+        Title="{l:T AboutTitle}"
+        Icon="/MonitorTools;component/Assets/app.ico"
+        Width="760" Height="720"
+        MinWidth="520" MinHeight="460"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+
+    <Window.Resources>
+        <Style x:Key="Heading" TargetType="TextBlock" BasedOn="{StaticResource GroupTitle}">
+            <Setter Property="Margin" Value="0,20,0,8" />
+        </Style>
+
+        <!-- Tek madde: işaret sütunu + sarılan metin -->
+        <DataTemplate x:Key="HelpItemTemplate" DataType="{x:Type local:HelpItem}">
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="26" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Marker}" LineHeight="21" Foreground="{DynamicResource AccentTextBrush}" FontWeight="SemiBold" />
+                <TextBlock Grid.Column="1" Text="{Binding Text}" Style="{StaticResource Body}" />
+            </Grid>
+        </DataTemplate>
+
+        <DataTemplate x:Key="HelpSectionTemplate" DataType="{x:Type local:HelpSection}">
+            <StackPanel>
+                <TextBlock Text="{Binding Title}" Style="{StaticResource Heading}" />
+                <TextBlock x:Name="Intro" Text="{Binding Intro}" Style="{StaticResource Body}" Margin="0,0,0,8" />
+                <ItemsControl ItemsSource="{Binding Items}" Focusable="False" ItemTemplate="{StaticResource HelpItemTemplate}" />
+            </StackPanel>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Intro}" Value="{x:Null}">
+                    <Setter TargetName="Intro" Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+
+        <!-- Üçüncü taraf bileşen kartı: tıklanabilir (Enter/Space ile de açılır) -->
+        <Style x:Key="LicenseCard" TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Width" Value="320" />
+            <Setter Property="Margin" Value="0,0,14,14" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderBrush}"
+                                BorderThickness="1" CornerRadius="12" Padding="18,16">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource RaisedBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource ControlPressedBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="LicenseText" TargetType="TextBox">
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="FontFamily" Value="{StaticResource MonoFont}" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Foreground" Value="{DynamicResource BodyTextBrush}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="SelectionBrush" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <ScrollViewer x:Name="PART_ContentHost" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid Margin="24,16,24,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TabControl x:Name="Tabs">
+
+                <!-- ───────────── Hakkında ───────────── -->
+                <TabItem Header="{l:T AboutTab}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="4,22,14,8">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="/MonitorTools;component/Assets/logo.png" Width="80" Height="80" Margin="0,0,20,0"
+                                       RenderOptions.BitmapScalingMode="HighQuality" />
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Monitor Tools" Style="{StaticResource PageTitle}" />
+                                    <TextBlock x:Name="VersionText" Style="{StaticResource PageSubtitle}" />
+                                    <TextBlock Margin="0,6,0,0">
+                                        <Hyperlink x:Name="RepoLink" Click="OnRepoClick" Foreground="{DynamicResource AccentTextBrush}">
+                                            <Run x:Name="RepoText" />
+                                        </Hyperlink>
+                                    </TextBlock>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <TextBlock Style="{StaticResource Body}" Margin="0,22,0,0" Text="{l:T AboutIntro}" />
+
+                            <TextBlock Text="{l:T AboutHowTitle}" Style="{StaticResource Heading}" />
+                            <TextBlock Style="{StaticResource Body}" Text="{l:T AboutHowBody}" />
+
+                            <TextBlock Text="{l:T AboutTechTitle}" Style="{StaticResource Heading}" />
+                            <TextBlock x:Name="RuntimeText" Style="{StaticResource Body}" />
+
+                            <Border Style="{StaticResource Inset}" Margin="0,22,0,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="&#xE8D7;" FontFamily="{StaticResource IconFont}" FontSize="18" Margin="0,0,14,0"
+                                               VerticalAlignment="Center" Foreground="{DynamicResource AccentTextBrush}" />
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{l:T AboutLicensedUnder}" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="CopyrightText" Style="{StaticResource Caption}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="2" Style="{StaticResource SmallButton}" Content="{l:T ViewLicense}" Click="OnShowLicenseTab" />
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- ───────────── Kullanım ───────────── -->
+                <TabItem Header="{l:T UsageTab}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsControl x:Name="UsageList" Margin="4,0,14,8" Focusable="False"
+                                      ItemTemplate="{StaticResource HelpSectionTemplate}" />
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- ───────────── İpuçları ve sınırlar ───────────── -->
+                <TabItem Header="{l:T TipsTab}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsControl x:Name="TipsList" Margin="4,0,14,8" Focusable="False"
+                                      ItemTemplate="{StaticResource HelpSectionTemplate}" />
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- ───────────── Lisans (Apache 2.0) ───────────── -->
+                <TabItem x:Name="LicenseTab" Header="{l:T LicenseTab}">
+                    <Grid Margin="4,18,4,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Margin="0,0,0,14">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Apache License 2.0" Style="{StaticResource GroupTitle}" />
+                                <Border Style="{StaticResource Badge}" Margin="10,0,0,4" Background="{DynamicResource AccentSoftBrush}"
+                                        BorderBrush="Transparent" VerticalAlignment="Center">
+                                    <TextBlock Text="SPDX: Apache-2.0" FontSize="12" Foreground="{DynamicResource AccentTextBrush}" />
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="{l:T LicenseSummary}" Style="{StaticResource Caption}" />
+                        </StackPanel>
+                        <Border Grid.Row="1" Style="{StaticResource Inset}" Padding="16,12">
+                            <TextBox x:Name="ProjectLicenseBox" Style="{StaticResource LicenseText}"
+                                     AutomationProperties.Name="Apache License 2.0" />
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <!-- ───────────── Üçüncü taraf lisansları ───────────── -->
+                <TabItem Header="{l:T ThirdPartyTab}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="4,18,4,8">
+                            <TextBlock Text="{l:T ThirdPartyIntro}" Style="{StaticResource Caption}" Margin="0,0,0,16" />
+                            <ItemsControl x:Name="ComponentList" Focusable="False">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type local:ThirdPartyComponent}">
+                                        <Button Style="{StaticResource LicenseCard}" Click="OnComponentClick"
+                                                AutomationProperties.Name="{Binding Name}">
+                                            <StackPanel>
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14.5"
+                                                               TextTrimming="CharacterEllipsis" />
+                                                    <Border Grid.Column="1" Style="{StaticResource Badge}" Margin="8,0,0,0"
+                                                            Background="{DynamicResource AccentSoftBrush}" BorderBrush="Transparent">
+                                                        <TextBlock Text="{Binding License}" FontSize="12" FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource AccentTextBrush}" />
+                                                    </Border>
+                                                </Grid>
+                                                <TextBlock Style="{StaticResource Caption}" Margin="0,2,0,8">
+                                                    <Run Text="{l:T VersionLabel}" /><Run Text=" " /><Run Text="{Binding Version, Mode=OneWay}" />
+                                                </TextBlock>
+                                                <TextBlock Text="{Binding Description}" Style="{StaticResource Body}" FontSize="13" />
+                                                <TextBlock Text="{Binding Copyright}" Style="{StaticResource Caption}" Margin="0,8,0,10" />
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{l:T ViewLicense}" FontSize="13" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource AccentTextBrush}" />
+                                                    <TextBlock Text="&#xE72A;" FontFamily="{StaticResource IconFont}" FontSize="12" Margin="8,2,0,0"
+                                                               Foreground="{DynamicResource AccentTextBrush}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+
+            <Button Grid.Row="1" HorizontalAlignment="Right" Margin="0,16,0,0" MinWidth="96"
+                    Content="{l:T Close}" IsCancel="True" Click="OnClose" />
+        </Grid>
+
+        <!-- ═══════════ Lisans modalı: karartılmış arka plan + ortada panel ═══════════ -->
+        <Grid x:Name="LicenseModal" Visibility="Collapsed" Background="{DynamicResource OverlayBrush}"
+              MouseLeftButtonDown="OnBackdropClick" KeyboardNavigation.TabNavigation="Cycle"
+              AutomationProperties.Name="{l:T LicenseDialog}">
+            <Border x:Name="ModalPanel" MaxWidth="680" Margin="40,36" Background="{DynamicResource CardBrush}"
+                    BorderBrush="{DynamicResource StrongBorderBrush}" BorderThickness="1" CornerRadius="14"
+                    MouseLeftButtonDown="OnPanelClick" RenderTransformOrigin="0.5,0.5">
+                <Border.RenderTransform>
+                    <ScaleTransform x:Name="ModalScale" ScaleX="1" ScaleY="1" />
+                </Border.RenderTransform>
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="32" ShadowDepth="6" Opacity="0.4" Color="Black" />
+                </Border.Effect>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Margin="22,18,14,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="ModalTitle" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                <Border Style="{StaticResource Badge}" Margin="10,0,0,0" VerticalAlignment="Center"
+                                        Background="{DynamicResource AccentSoftBrush}" BorderBrush="Transparent">
+                                    <TextBlock x:Name="ModalLicense" FontSize="12" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource AccentTextBrush}" />
+                                </Border>
+                            </StackPanel>
+                            <TextBlock x:Name="ModalMeta" Style="{StaticResource Caption}" Margin="0,4,0,0" />
+                        </StackPanel>
+                        <Button x:Name="ModalCloseIcon" Grid.Column="1" Style="{StaticResource IconButton}" Content="&#xE711;"
+                                VerticalAlignment="Top" Click="OnModalClose"
+                                ToolTip="{l:T Close}" AutomationProperties.Name="{l:T Close}" />
+                    </Grid>
+
+                    <Border Grid.Row="1" Margin="22,0,22,0" Style="{StaticResource Inset}" Padding="16,12">
+                        <TextBox x:Name="ModalText" Style="{StaticResource LicenseText}" AutomationProperties.Name="{l:T LicenseDialog}" />
+                    </Border>
+
+                    <Grid Grid.Row="2" Margin="22,14,22,18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock VerticalAlignment="Center">
+                            <Hyperlink x:Name="ModalLink" Click="OnModalLinkClick" Foreground="{DynamicResource AccentTextBrush}">
+                                <Run x:Name="ModalLinkText" />
+                            </Hyperlink>
+                        </TextBlock>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button Content="{l:T CopyText}" Click="OnCopyLicense" />
+                            <Button x:Name="ModalCloseButton" Margin="8,0,0,0" Style="{StaticResource PrimaryButton}"
+                                    Content="{l:T Close}" Click="OnModalClose" />
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

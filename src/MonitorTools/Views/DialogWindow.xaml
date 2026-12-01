@@ -1,0 +1,34 @@
+<Window x:Class="MonitorTools.Views.DialogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Style="{StaticResource AppWindow}"
+        Icon="/MonitorTools;component/Assets/app.ico"
+        Width="460" SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    <StackPanel Margin="24,22,24,20">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border x:Name="IconHost" Width="36" Height="36" CornerRadius="18" Margin="0,0,14,0"
+                    VerticalAlignment="Top" Background="{DynamicResource AccentSoftBrush}">
+                <TextBlock x:Name="IconGlyph" Text="&#xE946;" FontFamily="{StaticResource IconFont}" FontSize="16"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Foreground="{DynamicResource AccentTextBrush}" />
+            </Border>
+            <StackPanel Grid.Column="1">
+                <TextBlock x:Name="HeaderText" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" />
+                <TextBlock x:Name="MessageText" Margin="0,8,0,0" Style="{StaticResource Body}" />
+                <TextBlock x:Name="InputLabel" Margin="0,16,0,6" Style="{StaticResource SectionLabel}" Visibility="Collapsed" />
+                <TextBox x:Name="InputBox" Visibility="Collapsed" />
+            </StackPanel>
+        </Grid>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+            <Button x:Name="CancelButton" MinWidth="96" IsCancel="True" Click="OnCancel" />
+            <Button x:Name="ConfirmButton" MinWidth="110" Margin="8,0,0,0" Style="{StaticResource PrimaryButton}" Click="OnConfirm" />
+        </StackPanel>
+    </StackPanel>
+</Window>
