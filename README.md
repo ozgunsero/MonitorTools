@@ -20,7 +20,7 @@ ayarlarını (DDC/CI) ve Windows ekran ayarlarını (çözünürlük, yenileme h
   “özel kontrol” olarak sabitleme, tehlikeli kodlarda onay, menü ayarının kodunu bulma (kaydet / karşılaştır).
 - **Komut satırı:** `MonitorTools.exe -m 2 -i hdmi1`, `-b +10`, `-p "Gece"`, `--list`, `--help`.
 - **Görünüm:** koyu / açık / sistem teması, Türkçe ve İngilizce arayüz.
-- **Güncelleme:** GitHub Releases üzerinden; boyut ve SHA-256 doğrulaması, private depo için şifreli erişim belirteci.
+- **Güncelleme:** GitHub Releases üzerinden; boyut ve SHA-256 doğrulaması.
 
 ## Derleme
 
@@ -38,9 +38,6 @@ GitHub › Actions › **Release** › *Run workflow* ile sürüm numarasını g
 `MonitorTools-win-x64.exe` dosyasını üretir ve `v<sürüm>` etiketli bir GitHub Release oluşturur. Uygulamanın
 güncelleyicisi bu dosyayı indirir. `src/MonitorTools/MonitorTools.csproj` içindeki `<Version>` değerini de
 güncellemeyi unutmayın (iş akışı `-p:Version` ile de geçer).
-
-Depo private olduğu sürece uygulama içi güncelleme için Ayarlar › Güncellemeler bölümüne, yalnızca bu depoya
-**Contents: Read-only** izni olan ince ayarlı (fine-grained) bir GitHub belirteci girilmelidir.
 
 ## Proje yapısı
 
